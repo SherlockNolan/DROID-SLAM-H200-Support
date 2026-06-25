@@ -6,6 +6,15 @@ import os.path as osp
 
 ROOT = osp.dirname(osp.abspath(__file__))
 
+cuda_compile_args = [
+    '-gencode=arch=compute_60,code=sm_60',
+    '-gencode=arch=compute_61,code=sm_61',
+    '-gencode=arch=compute_70,code=sm_70',
+    '-gencode=arch=compute_75,code=sm_75',
+    '-gencode=arch=compute_75,code=compute_75',
+    '-gencode=arch=compute_90,code=sm_90',
+]
+
 setup(
     name='lietorch',
     version='0.2',
@@ -23,14 +32,7 @@ setup(
                 'lietorch/src/lietorch_cpu.cpp'],
             extra_compile_args={
                 'cxx': ['-O2'], 
-                'nvcc': ['-O2',
-                    '-gencode=arch=compute_60,code=sm_60', 
-                    '-gencode=arch=compute_61,code=sm_61', 
-                    '-gencode=arch=compute_70,code=sm_70', 
-                    '-gencode=arch=compute_75,code=sm_75',
-                    '-gencode=arch=compute_75,code=compute_75',
-                    
-                ]
+                'nvcc': ['-O2'] + cuda_compile_args
             }),
 
         CUDAExtension('lietorch_extras', 
@@ -44,17 +46,9 @@ setup(
             ],
             extra_compile_args={
                 'cxx': ['-O2'], 
-                'nvcc': ['-O2',
-                    '-gencode=arch=compute_60,code=sm_60', 
-                    '-gencode=arch=compute_61,code=sm_61', 
-                    '-gencode=arch=compute_70,code=sm_70', 
-                    '-gencode=arch=compute_75,code=sm_75',
-                    '-gencode=arch=compute_75,code=compute_75',
-                    
-                ]
+                'nvcc': ['-O2'] + cuda_compile_args
             }),
     ],
     cmdclass={ 'build_ext': BuildExtension }
 )
-
 
